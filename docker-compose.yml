@@ -1,0 +1,18 @@
+services:
+  signaling:
+    build: .
+    container_name: remotelink-signaling
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8443:8443"
+
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    container_name: remotelink-coturn
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./coturn/turnserver.conf:/etc/turnserver.conf:ro
+    command: ["-c", "/etc/turnserver.conf"]
